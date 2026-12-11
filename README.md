@@ -39,6 +39,17 @@ pip install -r requirements.txt
 playwright install chromium          # or use your installed Chrome with --channel chrome
 ```
 
+Or with [uv](https://docs.astral.sh/uv/), which creates a virtual environment for you:
+
+```bash
+uv venv
+uv pip install -r requirements.txt
+uv run playwright install chromium
+uv run python play.py                # prefix any command below with `uv run`
+```
+
+To run the tests, also install `pytest` (`pip install pytest` or `uv pip install pytest`).
+
 To train you need a C compiler (`gcc` or `clang`; on macOS run `xcode-select --install`). The simulator compiles itself the first time you use it. To play with the pretrained model you only need Playwright.
 
 ## Watch it play
