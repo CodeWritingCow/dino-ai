@@ -107,3 +107,7 @@ python tests/test_parity.py --model models/dino_agent.npz --frames 9000   # fram
 - **Window size.** The game is 600 px wide only when the window is large enough; short windows shrink it to 552 px, which changes where obstacles spawn. `DinoBrowser` uses a 1000×700 viewport and warns if the width isn't 600.
 - **Unsupported modes.** Chrome's accessibility "slow mode" and the seasonal alternate game mode (with collectables) change the rules and aren't modelled.
 - **Score display.** The in-game counter shows 5 digits, so it maxes out at 99,999.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
