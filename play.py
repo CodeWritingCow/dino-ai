@@ -3,7 +3,7 @@
     python play.py                    # watch it play in a Chrome window (real-time autopilot)
     python play.py --mode lockstep    # Python drives each frame (paced at 60 FPS)
     python play.py --headless --mode lockstep --fps 0 --games 5   # benchmark, max speed
-    python play.py --record demo.mp4  # headless lockstep run saved as a video (needs ffmpeg)
+    python play.py --record demo.mp4  # headless lockstep run saved as a video (needs imageio-ffmpeg or ffmpeg)
 
 Modes
   autopilot  The policy runs inside the page, hooked into the game's own
@@ -23,6 +23,15 @@ from pathlib import Path
 
 from dinoai.browser import DinoBrowser
 from dinoai.policy import MLPPolicy
+
+
+def _ffmpeg_exe() -> str | None:
+    """ffmpeg bundled with the optional imageio-ffmpeg package, else one on PATH."""
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # not installed, or its binary is unavailable on this platform
+        return shutil.which("ffmpeg")
 
 
 def run_lockstep(env: DinoBrowser, policy: MLPPolicy, games: int, max_frames: int,
@@ -48,11 +57,13 @@ def run_lockstep(env: DinoBrowser, policy: MLPPolicy, games: int, max_frames: in
               f"{frames / max(time.time() - t0, 1e-9):.0f} frames/s)", flush=True)
         if tmp is not None:
             out = record if games == 1 else f"{Path(record).stem}_{g + 1}{Path(record).suffix}"
-            if shutil.which("ffmpeg"):
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30",
+            ffmpeg = _ffmpeg_exe()
+            if ffmpeg:
+                subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", "30",
                                 "-i", str(tmp / "%07d.jpg"), "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2",
                                 "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", out],
                                check=True)
+                shutil.rmtree(tmp, ignore_errors=True)
                 print(f"saved {out}")
             else:
                 print(f"ffmpeg not found; frames left in {tmp}")

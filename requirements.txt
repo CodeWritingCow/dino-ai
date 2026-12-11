@@ -1,2 +1,4 @@
 numpy>=1.24
 playwright>=1.40
+# Optional: bundled ffmpeg for `play.py --record` (otherwise ffmpeg must be on PATH)
+# imageio-ffmpeg>=0.5

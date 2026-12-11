@@ -59,7 +59,7 @@ python play.py                         # opens Chrome, the agent plays in real t
 python play.py --channel chrome        # use your installed Google Chrome
 python play.py --mode lockstep         # Python drives every frame, paced at 60 FPS
 python play.py --headless --mode lockstep --fps 0 --games 5 --max-frames 36000   # benchmark
-python play.py --record demo.mp4 --max-frames 8400                             # video (needs ffmpeg)
+python play.py --record demo.mp4 --max-frames 8400                             # video (needs `pip install imageio-ffmpeg` or ffmpeg on PATH)
 ```
 
 ## Use the wrapper in your own code
