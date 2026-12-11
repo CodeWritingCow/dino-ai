@@ -48,8 +48,6 @@ uv run playwright install chromium
 uv run python play.py                # prefix any command below with `uv run`
 ```
 
-To run the tests, also install `pytest` (`pip install pytest` or `uv pip install pytest`).
-
 To train you need a C compiler (`gcc` or `clang`; on macOS run `xcode-select --install`). The simulator compiles itself the first time you use it. To play with the pretrained model you only need Playwright.
 
 ## Watch it play
