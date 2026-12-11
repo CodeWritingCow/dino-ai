@@ -11,7 +11,7 @@ Fitness = mean in-game score over a batch of random levels (common to the
 whole population each generation). The episode cap grows as the agent improves
 (curriculum), and the best policy on a fixed validation set is saved.
 
-    python train.py                       # ~10-20 min on 2 cores
+    python train.py                       # ~2 min on 2 cores
     python train.py --generations 400 --hidden 24 --out models/my_agent.npz
 """
 from __future__ import annotations
