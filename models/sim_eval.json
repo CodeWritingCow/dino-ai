@@ -1,0 +1,8 @@
+{
+ "levels": 1000,
+ "cap_frames": 300000,
+ "mean": 96799.045,
+ "median": 96895.0,
+ "min": 940.0,
+ "survived_full": 0.999
+}

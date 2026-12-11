@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Compiled simulator library (built from dinoai/dino_sim.c)
+*.so
+*.dll
+*.dylib
+
+.DS_Store
+Thumbs.db
