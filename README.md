@@ -48,8 +48,6 @@ uv run playwright install chromium
 uv run python play.py                # prefix any command below with `uv run`
 ```
 
-To run the tests, also install `pytest` (`pip install pytest` or `uv pip install pytest`).
-
 To train you need a C compiler (`gcc` or `clang`; on macOS run `xcode-select --install`). The simulator compiles itself the first time you use it. To play with the pretrained model you only need Playwright.
 
 ## Watch it play
@@ -59,7 +57,7 @@ python play.py                         # opens Chrome, the agent plays in real t
 python play.py --channel chrome        # use your installed Google Chrome
 python play.py --mode lockstep         # Python drives every frame, paced at 60 FPS
 python play.py --headless --mode lockstep --fps 0 --games 5 --max-frames 36000   # benchmark
-python play.py --record demo.mp4 --max-frames 8400                             # video (needs ffmpeg)
+python play.py --record demo.mp4 --max-frames 8400                             # video (needs `pip install imageio-ffmpeg` or ffmpeg on PATH)
 ```
 
 ## Use the wrapper in your own code

@@ -44,6 +44,11 @@ class DinoBrowser:
         kwargs = {"headless": headless, "args": ["--mute-audio"]}
         if executable_path:
             kwargs["executable_path"] = executable_path
+        elif headless and not channel:
+            # Playwright's default headless browser is the stripped-down
+            # chromium-headless-shell, which has no Dino game on its offline
+            # error page. The "chromium" channel runs full Chromium headless.
+            channel = "chromium"
         if channel:
             kwargs["channel"] = channel
         self._browser = self._pw.chromium.launch(**kwargs)
